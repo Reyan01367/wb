@@ -96,7 +96,7 @@ function caseStudy() {
     });
   }
 
-  const cover = $('[data-cover] .poster');
+  const cover = $('[data-cover] .frame');
   if (cover) {
     gsap.fromTo(
       cover,

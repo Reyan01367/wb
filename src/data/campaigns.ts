@@ -1,13 +1,8 @@
 import type { Campaign } from './types';
 
-/*
- * TODO before submitting: rewrite the copy in your own words (especially `reflection`),
- * and paste each source's link from your research document as the second argument of `online()`.
- */
-
 const ACCESSED = 'Accessed: 20 November 2026';
 
-/** Harvard (Cite Them Right) entry for an online source. */
+/** Harvard (Cite Them Right) entry for an online source; pass its link as `url` to complete it. */
 const online = (citation: string, url = '') => (url ? `${citation} Available at: ${url} (${ACCESSED}).` : citation);
 
 const COM_B_REF =
@@ -16,11 +11,18 @@ const COM_B_REF =
 const EAST_REF =
   'Service, O. et al. (2014) EAST: four simple ways to apply behavioural insights. London: The Behavioural Insights Team.';
 
-const CLAUDE_LOG = {
-  tool: 'Claude (Anthropic)',
-  usage: 'Idea development, first-draft copy and the coded key visuals; I chose, edited and rewrote the final work',
-  link: 'https://claude.ai',
-};
+const AI_LOG = [
+  {
+    tool: 'Claude (Anthropic)',
+    usage: 'Idea development, first-draft copy and the website build; I chose, edited and rewrote the final work',
+    link: 'https://claude.ai',
+  },
+  {
+    tool: 'Figma Weave (Nano Banana Pro, Flux)',
+    usage: 'Image generation for the creative outputs and their mock-ups',
+    link: 'https://weave.figma.com',
+  },
+];
 
 /* ------------------------------------------------------------------ */
 /* 01 — Brand campaign                                                 */
@@ -35,9 +37,9 @@ const olivara: Campaign = {
   briefProject: 'Project 1 — Brand campaign',
   sector: 'Landscape & real estate · wellbeing',
   role: 'Strategy, concept, copy, art direction, own photography',
-  tools: ['Own photography', 'Typography & layout', 'Claude (AI-assisted)'],
+  tools: ['Own photography', 'Figma Weave (Nano Banana Pro, Flux)', 'Claude'],
   year: '2026',
-  variant: 'olivara',
+  cover: '/media/olivara/spread-flat.jpg',
   summary:
     'A B2B brand campaign that sells OLIVARA’s centuries-old Spanish olive trees to UAE developers as the fastest way to make a new community feel finished, trusted and liveable.',
   challenge:
@@ -127,34 +129,28 @@ const olivara: Campaign = {
       title: 'Trade press double-page spread',
       channel: 'Print — Cityscape Global guide & property trade titles',
       description:
-        'My own photograph of a heritage olive, with its age set against a handover date. The dates change with each tree’s passport, so the line is always true.',
-      ratio: '16/10',
+        'My own photograph of a heritage olive, with its age set against a handover date. Shown flat, on a developer’s desk, in a sales gallery and in the hands of a visitor at Cityscape Global.',
       headline: 'Completed 2028. Established 1526.',
-      sub: 'Heritage olive trees, installed before handover.',
-      art: 'grove',
-      credit: 'Own photography · typography & layout',
+      images: ['/media/olivara/spread-flat.jpg', '/media/olivara/spread-desk.jpg', '/media/olivara/spread-cityscape.jpg', '/media/olivara/spread-gallery.jpg'],
+      credit: 'Own photography · Figma Weave (Nano Banana Pro, Flux)',
     },
     {
       title: 'The Show Tree',
       channel: 'Experiential — sales galleries',
       description:
-        'A heritage olive installed at the sales gallery on launch day, so buyers stand under the community’s first resident. The plaque does the selling.',
-      ratio: '4/5',
-      headline: 'This tree is 400 years old. Your home will be ready in 2028.',
-      sub: 'Plant the first tree before the first brick.',
-      art: 'plaque',
-      credit: 'Own photography · plaque design',
+        'A heritage olive installed in the sales gallery on launch day, so buyers stand under the community’s first resident. The planter carries the line, and visitors share it.',
+      headline: 'This tree is 500 years old. Your community is new. Now it has history before it has residents.',
+      images: ['/media/olivara/showtree-wide.jpg', '/media/olivara/showtree-closeup.jpg', '/media/olivara/showtree-phone.jpg'],
+      credit: 'Figma Weave (Nano Banana Pro, Flux)',
     },
     {
       title: 'The Provenance Pack',
       channel: 'B2B direct mail — 50 target developers',
       description:
-        'An olive-wood box for marketing directors: a tree passport (age, grove, origin coordinates), oil from the same grove and an invitation to reserve a tree. It answers the survival doubt with documentation.',
-      ratio: '1/1',
+        'An olive-wood box delivered by hand to marketing directors: a tree passport (age, grove, origin), oil from the same grove and an invitation to reserve a tree. It answers the survival doubt with documentation.',
       headline: 'Every tree arrives with a birth certificate older than the city.',
-      sub: 'Tree passport',
-      art: 'passport',
-      credit: 'Pack & print design',
+      images: ['/media/olivara/pack-hero.jpg', '/media/olivara/pack-desk.jpg', '/media/olivara/pack-courier.jpg'],
+      credit: 'Figma Weave (Nano Banana Pro, Flux)',
     },
   ],
   kpis: [
@@ -181,7 +177,7 @@ const olivara: Campaign = {
     'Ulrich, R.S. (1984) ‘View through a window may influence recovery from surgery’, Science, 224(4647), pp. 420–421.',
     online('Zawya (2026) ‘Abu Dhabi residential sales hit record’.'),
   ],
-  aiLog: [CLAUDE_LOG],
+  aiLog: AI_LOG,
 };
 
 /* ------------------------------------------------------------------ */
@@ -197,9 +193,9 @@ const humble: Campaign = {
   briefProject: 'Project 2 — Behaviour change',
   sector: 'Oral health',
   role: 'Strategy, behavioural diagnosis, concept, copy, art direction',
-  tools: ['COM-B', 'Illustration & typography', 'Claude (AI-assisted)'],
+  tools: ['COM-B', 'Figma Weave (Nano Banana Pro, Flux)', 'Claude'],
   year: '2026',
-  variant: 'humble',
+  cover: '/media/humble/01-poster-1-flat.jpg',
   summary:
     'A behaviour change campaign for The Humble Co. that gets young UK adults, especially men, to clean between their teeth every day by showing them the job they leave unfinished.',
   challenge:
@@ -213,7 +209,7 @@ const humble: Campaign = {
       },
       {
         stat: '62%',
-        text: 'Clean between their teeth regularly. Interdental brushes have overtaken floss, and UK guidance favours them.',
+        text: 'Clean between their teeth regularly, so the habit is possible. The job is getting everyone else to do it daily.',
         source: 'Oral Health Foundation, 2017',
       },
       {
@@ -250,7 +246,7 @@ const humble: Campaign = {
         source: 'Yorkshire Post, 2026',
       },
       {
-        text: 'The NHS recommends cleaning between teeth daily. A 2016 AP investigation questioned the evidence for floss alone, so this campaign says “clean between your teeth”, not “floss”.',
+        text: 'The NHS recommends cleaning between teeth daily. A 2016 AP investigation questioned the evidence for floss, but UK dentists still recommend it every day.',
         source: 'Oral Health Foundation, 2016; HuffPost UK, n.d.',
       },
     ],
@@ -259,7 +255,7 @@ const humble: Campaign = {
     'Nobody rinses 60% of a plate and calls it clean, but that is what brushing alone does to your teeth, and three in four of us stop there.',
   comB: {
     capability:
-      'Psychological: people don’t know brushing misses 40%. Physical: floss feels fiddly, and few know interdental brushes exist or which size to use.',
+      'Psychological: people don’t know brushing misses 40%. Physical: string floss feels fiddly, and few know floss picks make it quick.',
     opportunity:
       'Physical: the toothbrush sits by the sink, the floss (if bought) is in a drawer. Social: nobody talks about it, so skipping feels normal.',
     motivation:
@@ -270,65 +266,68 @@ const humble: Campaign = {
     behaviour: 'Clean between your teeth once a day, straight after brushing.',
     audience: 'UK adults 18–34 who brush but don’t clean between, with a lean towards men.',
     barrier: '“Brushing is enough”, and no cue for the extra step.',
-    trigger: 'Salience (show the missing 40%), habit stacking (“After I brush, I clean between”) and ease (interdental brushes kept beside the toothbrush).',
+    trigger: 'Salience (show the missing 40%), habit stacking (“After I brush, I floss”) and ease (floss picks kept beside the toothbrush).',
     idea: 'The Other 40%: brushing alone leaves the job unfinished.',
-    action: 'Buy the Finish the Job bundle, scan the QR and start a 30-day streak.',
-    measurement: 'Interdental sales uplift, QR scans, 30-day streaks completed, pre/post daily-cleaning survey.',
+    action: 'Buy The Humble Co. floss picks, keep them by the toothbrush and start a 30-day streak.',
+    measurement: 'Floss pick sales uplift, QR scans, 30-day streaks completed, pre/post daily-cleaning survey.',
   },
   idea: {
     name: 'The Other 40%',
     line: 'Brushing misses 40%.',
     description: [
       'Brushing isn’t wrong, it’s unfinished. The campaign never tells people off. It shows the gap, the other 40% of each tooth, and makes closing it the obvious last step.',
-      'The new habit is tied to one people already have. Every execution repeats one plan: “After I brush, I clean between.” Plans in this if-then form make a new behaviour much more likely to happen (Gollwitzer, 1999), and repeating it in the same place makes it automatic over time (Lally et al., 2010).',
+      'The new habit is tied to one people already have. Every execution repeats one plan: “Brush. Then floss.” Plans in this if-then form make a new behaviour much more likely to happen (Gollwitzer, 1999), and repeating it in the same place makes it automatic over time (Lally et al., 2010).',
       'The Humble Co. is made by dentists, so the message carries professional trust without sounding like a lecture.',
     ],
   },
   executions: [
     {
-      title: '48-sheet & bus shelter',
-      channel: 'OOH — near universities and gyms',
+      title: 'Outdoor poster',
+      channel: 'OOH — roadside billboards, Underground and station screens',
       description:
-        'A single tooth split 60/40: the brushed part bright, the rest shaded. One fact and nothing else to read.',
-      ratio: '3/1',
-      headline: 'Brushing misses 40%.',
-      sub: 'Clean between your teeth. Every day.',
-      art: 'tooth',
-      credit: 'Illustration & typography',
+        'One floss pick and one fact, placed where young commuters see it twice a day.',
+      headline: 'Brushing misses 40%. Floss the other 40%. Every day.',
+      images: ['/media/humble/01-poster-1-flat.jpg', '/media/humble/01-poster-2-billboard.jpg', '/media/humble/01-poster-3-underground.jpg', '/media/humble/01-poster-4-digital-screen.jpg'],
+      credit: 'Figma Weave (Nano Banana Pro, Flux)',
     },
     {
-      title: '“Unfinished jobs” social series',
-      channel: 'Instagram / TikTok',
+      title: 'Social post: the gap',
+      channel: 'Instagram',
       description:
-        'Everyday jobs left 60% done: a plate, a half-shaved beard, a car washed down one side. Each ends on the tooth. Made for young men who would never accept a half-done job anywhere else.',
-      ratio: '4/5',
-      headline: 'You wouldn’t wash 60% of a plate.',
-      sub: 'So why brush 60% of your teeth?',
-      art: 'plate',
-      credit: 'Illustration & typography',
+        'The Humble Co. floss picks pack, with the fact that 40% of every tooth sits between the teeth, where a brush never reaches.',
+      headline: 'Your brush never gets here. 40% of every tooth is between your teeth.',
+      images: ['/media/humble/02-social-1-pack.jpg', '/media/humble/02-social-1-mockup-1-hand.jpg', '/media/humble/02-social-1-mockup-2-counter.jpg'],
+      credit: 'Figma Weave (Nano Banana Pro, Flux)',
     },
     {
-      title: 'Finish the Job bundle',
-      channel: 'Retail pack — pharmacies & online',
+      title: 'Social post: the effort',
+      channel: 'Instagram',
       description:
-        'A toothbrush and interdental brushes sold together, with a mirror cling that states the plan. One pack puts the cue and the tool in the same place.',
-      ratio: '1/1',
-      headline: 'Finish the job.',
-      sub: 'Brush. Then between.',
-      art: 'pack',
-      credit: 'Pack design',
+        'Shows how small the effort is: one floss pick, one minute, and the job is finished.',
+      headline: 'One pick. One minute. The other 40%, done.',
+      images: ['/media/humble/02-social-2-orange-pick.jpg', '/media/humble/02-social-2-mockup-1-bed.jpg', '/media/humble/02-social-2-mockup-2-tube.jpg'],
+      credit: 'Figma Weave (Nano Banana Pro, Flux)',
+    },
+    {
+      title: 'Social post: the habit',
+      channel: 'Instagram',
+      description:
+        'The habit cue: keep the floss picks next to the toothbrush, so flossing follows brushing every day.',
+      headline: 'Keep it by your toothbrush. Brush. Then floss. Every day.',
+      images: ['/media/humble/02-social-3-sink.jpg', '/media/humble/02-social-3-mockup-1-kitchen.jpg', '/media/humble/02-social-3-mockup-2-sofa.jpg'],
+      credit: 'Figma Weave (Nano Banana Pro, Flux)',
     },
   ],
   kpis: [
-    { metric: 'Interdental sales', target: '+20% in campaign retailers', method: 'Retailer sales data vs. matched control stores' },
+    { metric: 'Floss pick sales', target: '+20% in campaign retailers', method: 'Retailer sales data vs. matched control stores' },
     { metric: 'Daily cleaning (self-reported)', target: '+10 pts among 18–34s', method: 'Pre/post survey' },
     { metric: '30-day streaks', target: '25% of QR sign-ups complete one', method: 'Streak tracker data' },
     { metric: 'Repeat purchase', target: 'Refill bought within 90 days', method: 'Online and loyalty data' },
   ],
   reflection: [
     'I chose The Humble Co. over TePe because TePe has already run a TV campaign on this exact behaviour. A smaller, dentist-made brand needed a sharper idea to be noticed.',
-    'The research changed my wording. The evidence for floss alone is debated, so I wrote “clean between your teeth” throughout. Being accurate made the message stronger, not weaker.',
-    'COM-B showed that knowledge isn’t the real problem; habit is. That is why the pack and the mirror cling matter more than the poster.',
+    'The research shaped the product. String floss feels fiddly, so I built the campaign around floss picks: one pick, one minute, no excuse.',
+    'COM-B showed that knowledge isn’t the real problem; habit is. That is why the “keep it by your toothbrush” post matters as much as the poster.',
   ],
   references: [
     online('Decision Marketing (n.d.) ‘TePe’s first TV campaign’.'),
@@ -342,7 +341,7 @@ const humble: Campaign = {
     online('YouGov (2025) How clean are Brits?'),
     online('Yorkshire Post (2026) Oral-B survey of 2,000 UK adults.'),
   ],
-  aiLog: [CLAUDE_LOG],
+  aiLog: AI_LOG,
 };
 
 /* ------------------------------------------------------------------ */
@@ -358,9 +357,9 @@ const altruist: Campaign = {
   briefProject: 'Project 3 — FMCG campaign',
   sector: 'Sun care · skin cancer prevention',
   role: 'Strategy, concept, copy, art direction',
-  tools: ['Illustration & typography', 'Pack & retail design', 'Claude (AI-assisted)'],
+  tools: ['Figma Weave (Nano Banana Pro, Flux)', 'Claude'],
   year: '2026',
-  variant: 'altruist',
+  cover: '/media/altruist/01-48sheet-1-flat.jpg',
   summary:
     'An FMCG campaign that puts Altruist’s £5.75 dermatologist-made SPF50 in front of British men at the moment the shirt comes off: parks, beer gardens and the BBQ aisle.',
   challenge:
@@ -448,37 +447,31 @@ const altruist: Campaign = {
   },
   executions: [
     {
-      title: 'Park & beer-garden 48-sheet',
-      channel: 'OOH — parks, beer gardens, seaside routes',
+      title: '48-sheet & bus shelter',
+      channel: 'OOH — parks, bus shelters, beer gardens',
       description:
         'Big, bright and readable from a picnic blanket. The torso fact gives the warning; the price takes away the excuse.',
-      ratio: '3/1',
-      headline: 'Shirts off? SPF on.',
-      sub: '2 in 5 men’s melanomas are on the torso.',
-      art: 'bottle',
-      credit: 'Illustration & typography',
+      headline: 'Shirts off? SPF on. 2 in 5 men’s melanomas are on the torso.',
+      images: ['/media/altruist/01-48sheet-1-flat.jpg', '/media/altruist/01-48sheet-2-billboard.jpg', '/media/altruist/01-48sheet-3-bus-shelter.jpg', '/media/altruist/01-48sheet-4-beer-garden.jpg'],
+      credit: 'Figma Weave (Nano Banana Pro, Flux)',
     },
     {
       title: '“Doctor’s Note” limited pack',
       channel: 'Pack — limited summer edition',
       description:
-        'The bottle wears a prescription label from the brand’s founder, turning a doctor-made brand into doctor’s orders. (Wording to be approved by Dr Birnie.)',
-      ratio: '4/5',
-      headline: 'Apply before the shirt comes off.',
-      sub: 'Dr Andrew Birnie, skin cancer surgeon',
-      art: 'rx',
-      credit: 'Pack design',
+        'The tube wears a prescription label from the brand’s founder, turning a doctor-made brand into doctor’s orders. (Wording to be approved by Dr Birnie.)',
+      headline: 'Apply the moment the shirt comes off. Repeat: every warm day.',
+      images: ['/media/altruist/02-doctors-note-1-hero.jpg', '/media/altruist/02-doctors-note-2-tesco-shelf.jpg', '/media/altruist/02-doctors-note-3-park.jpg', '/media/altruist/02-doctors-note-4-social.jpg'],
+      credit: 'Figma Weave (Nano Banana Pro, Flux)',
     },
     {
-      title: 'BBQ-aisle shelf barker & bundle',
+      title: 'BBQ-aisle shelf barker',
       channel: 'Retail — Tesco, May to August',
       description:
         'Altruist placed next to the burgers and buns, with a shelf barker that makes SPF part of the weekend shop.',
-      ratio: '1/1',
-      headline: 'Burgers. Buns. SPF50.',
-      sub: 'Altruist SPF50 100ml',
-      art: 'shelf',
-      credit: 'Retail design',
+      headline: 'Burgers. Buns. SPF50. Made by a skin cancer surgeon.',
+      images: ['/media/altruist/03-bbq-aisle-1-shelf.jpg', '/media/altruist/03-bbq-aisle-2-shopper.jpg', '/media/altruist/03-bbq-aisle-3-wide.jpg'],
+      credit: 'Figma Weave (Nano Banana Pro, Flux)',
     },
   ],
   kpis: [
@@ -504,7 +497,7 @@ const altruist: Campaign = {
     online('Melanoma Focus (2026) 1 in 9 UK adults deliberately burnt.'),
     COM_B_REF,
   ],
-  aiLog: [CLAUDE_LOG],
+  aiLog: AI_LOG,
 };
 
 export const campaigns: Campaign[] = [olivara, humble, altruist];

@@ -57,7 +57,7 @@ Uses the module's own frameworks (COM-B + the 7-step creative brief) so markers 
 | 09 | Reflection | 3 points: what worked, what was hard, what next | Reflection |
 | 10 | Sources | Harvard reference list + AI log table | Referencing + AI transparency |
 
-**Brief requirement check:** Own photography → Project 1 (OLIVARA trees). Figma Weave was waived by the tutors, so it is no longer used. Every AI tool that helped is listed in the AI log.
+**Brief requirement check:** Own photography → Project 1 (OLIVARA trees). Campaign visuals were generated in Figma Weave (Nano Banana Pro, Flux). Every AI tool used is listed in the AI log.
 
 ## 3. Weekly Process PDF
 
@@ -129,7 +129,7 @@ Upload to YouTube (unlisted) or Vimeo, then paste the ID into `src/data/site.ts`
 - [ ] All `TODO` values in `src/data/site.ts` replaced (name, email, LinkedIn, awards)
 - [ ] **Awards: list only real ones**
 - [ ] Reflections in `src/data/campaigns.ts` rewritten in your own words after making the work
-- [ ] Own OLIVARA tree photos added (`photo:` fields on the OLIVARA executions)
+- [x] Campaign images added (`images` on each execution)
 - [ ] Each source's link pasted into `online()` in `src/data/campaigns.ts`, and article titles checked
 - [ ] Every stat re-checked at its source (links in each case study's Sources section)
 - [ ] `public/docs/cv.pdf` and `public/docs/career-pack.pdf` uploaded

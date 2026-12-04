@@ -1,0 +1,39 @@
+---
+/** A rounded image frame. With `ratio` the image is cropped to fit; without it, the image keeps its own shape. */
+interface Props {
+  src: string;
+  alt: string;
+  ratio?: string;
+  eager?: boolean;
+  class?: string;
+}
+
+const { src, alt, ratio, eager = false, class: className } = Astro.props;
+---
+
+<figure class:list={['frame', { 'frame--cropped': ratio }, className]} style={ratio && `--ratio: ${ratio}`}>
+  <img src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+</figure>
+
+<style>
+  .frame {
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: var(--line);
+  }
+
+  .frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .frame--cropped {
+    aspect-ratio: var(--ratio);
+  }
+
+  .frame--cropped img {
+    height: 100%;
+    object-fit: cover;
+  }
+</style>

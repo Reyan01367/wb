@@ -20,20 +20,9 @@ npm run dev        # http://localhost:4321
 
 ### Adding your real visuals
 
-Every creative output is drawn in code (`src/components/poster/`), one composition per `art` key.
+Campaign images live in `public/media/<campaign>/`. Each execution in `src/data/campaigns.ts` lists its `images`: the first is the main visual, the rest are shown as in-place mock-ups. Each campaign's `cover` is used on its work card and case study header.
 
-- **Own photography (OLIVARA):** save the photo in `public/media/olivara/` and set `photo` on the execution. It is placed inside the layout, with the headline on top:
-  ```ts
-  { title: 'Trade press double-page spread', art: 'grove', photo: '/media/olivara/tree-01.jpg', ... }
-  ```
-- **Finished artwork:** set `image` on an execution (or `cover` on a campaign) to replace the drawn visual entirely.
-
-### Exporting the creative outputs
-
-```bash
-npm run build && npx astro preview --port 4400
-npm run export:outputs   # in a second terminal; PNGs land in submission/creative-outputs/
-```
+Export new images as JPEG, about 2000px on the long side.
 
 ### Video
 
@@ -55,7 +44,7 @@ Drop `cv.pdf` and `career-pack.pdf` into `public/docs/`.
 src/
   data/          content + types (edit here)
   layouts/       Base.astro: head, nav, cursor, transitions, footer
-  components/    PosterArt (key visuals), Pulse (ECG motif), home/, case/
+  components/    Frame (images), Pulse (ECG motif), home/, case/
   pages/         index, about, 404, work/[slug]
   scripts/       motion: scroll, preloader, transition, cursor, reveal, sections
   styles/        global tokens + utilities

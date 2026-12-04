@@ -1,5 +1,5 @@
 /**
- * Everything personal lives here. Replace every value marked TODO before submitting.
+ * Everything personal lives here.
  */
 export const site = {
   name: 'Adam Joumma',
@@ -7,17 +7,14 @@ export const site = {
   initials: 'AJ',
   role: 'Health Communications Strategist',
   location: 'London, UK',
-  email: 'hello@yourname.com', // TODO
+  email: 'adamjoumma@gmail.com',
   phone: '', // optional
-  url: 'https://your-portfolio.vercel.app', // TODO — your Vercel URL
 
   description:
     'Creative strategist using behavioural science to make the healthy choice the easy one. Portfolio of health-sector advertising campaigns.',
 
   socials: [
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/your-handle' }, // TODO
-    { label: 'Behance', href: 'https://www.behance.net/your-handle' }, // TODO or remove
-    { label: 'Instagram', href: 'https://www.instagram.com/your-handle' }, // TODO or remove
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/adam-joumma-8a1881341/' },
   ],
 
   /** Career pack files go in /public/docs. */
@@ -75,12 +72,13 @@ export const site = {
     'After Effects',
     'Lightroom',
     'Figma',
+    'Figma Weave',
     'Firefly',
   ],
 
   education: [
-    { years: '2023 — 2026', title: 'BA (Hons) Advertising', place: 'Regent’s University London' },
-    { years: 'Next', title: 'Healthcare Management', place: 'Postgraduate study — TODO: programme' },
+    { years: '2024–2026', title: 'BA Advertising, years 1–2', place: 'Universidad Europea de Madrid' },
+    { years: '2026–2027', title: 'BA (Hons) Advertising, final year', place: 'Regent’s University London' },
   ],
 
   /** Real awards only, e.g. { year: '2026', title: 'Shortlist', org: 'D&AD New Blood' }. Sections hide while empty. */

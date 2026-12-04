@@ -1,63 +1,69 @@
 ---
-import PosterArt from '../PosterArt.astro';
-import type { Execution, PosterVariant } from '../../data/types';
+import type { Execution } from '../../data/types';
 
 interface Props {
   items: Execution[];
-  variant: PosterVariant;
 }
 
-const { items, variant } = Astro.props;
-
-const isWide = (e: Execution) => e.ratio === '3/1' || e.ratio === '16/10';
+const { items } = Astro.props;
 ---
 
 <div class="execs">
   {
-    items.map((e) => (
-      <article class:list={['exec', { 'exec--wide': isWide(e), 'exec--tall': e.ratio === '9/16' }]} data-reveal>
-        <div class="exec__visual" data-cursor={e.channel.split(' ')[0]}>
-          <PosterArt variant={variant} art={e.art} ratio={e.ratio} headline={e.headline} sub={e.sub} photo={e.photo} image={e.image} />
-        </div>
-        <div class="exec__info">
-          <p class="mono muted">{e.channel}</p>
-          <h3 class="exec__title">{e.title}</h3>
-          <p class="exec__desc">{e.description}</p>
-          <p class="exec__credit mono">{e.credit}</p>
-        </div>
-      </article>
-    ))
+    items.map((e, i) => {
+      const [main, ...mockups] = e.images;
+      return (
+        <article class="exec">
+          <div class="exec__info" data-reveal>
+            <p class="mono muted">
+              {String(i + 1).padStart(2, '0')} · {e.channel}
+            </p>
+            <h3 class="exec__title">{e.title}</h3>
+            <p class="exec__copy serif">“{e.headline}”</p>
+            <p class="exec__desc">{e.description}</p>
+            <p class="exec__credit mono">{e.credit}</p>
+          </div>
+
+          <div class="exec__media" data-reveal>
+            <a class="exec__main" href={main} target="_blank" rel="noopener" data-cursor="View">
+              <img src={main} alt={`${e.title}: ${e.headline}`} loading="lazy" decoding="async" />
+            </a>
+            {mockups.length > 0 && (
+              <ul class="exec__mockups">
+                {mockups.map((src) => (
+                  <li>
+                    <a href={src} target="_blank" rel="noopener" data-cursor="View">
+                      <img src={src} alt={`${e.title}, shown in place`} loading="lazy" decoding="async" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </article>
+      );
+    })
   }
 </div>
 
 <style>
   .execs {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: clamp(40px, 5vw, 72px) clamp(16px, 2.4vw, 36px);
+    gap: clamp(64px, 8vw, 120px);
+  }
+
+  .exec {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: clamp(24px, 4vw, 64px);
     align-items: start;
   }
 
-  .exec--wide {
-    grid-column: 1 / -1;
-  }
-
-  .exec--tall .exec__visual {
-    max-width: 70%;
-  }
-
-  .exec__visual :global(.poster) {
-    transition: transform 0.8s var(--ease-out);
-  }
-
-  .exec__visual:hover :global(.poster) {
-    transform: scale(0.985);
-  }
-
   .exec__info {
+    position: sticky;
+    top: 110px;
     display: grid;
-    gap: 8px;
-    margin-top: 18px;
+    gap: 10px;
   }
 
   .exec__title {
@@ -66,8 +72,15 @@ const isWide = (e: Execution) => e.ratio === '3/1' || e.ratio === '16/10';
     letter-spacing: -0.02em;
   }
 
+  .exec__copy {
+    font-size: var(--step-1);
+    line-height: 1.2;
+    color: var(--primary);
+  }
+
   .exec__desc {
-    max-width: 52ch;
+    max-width: 44ch;
+    color: var(--muted);
   }
 
   .exec__credit {
@@ -79,13 +92,52 @@ const isWide = (e: Execution) => e.ratio === '3/1' || e.ratio === '16/10';
     text-transform: none;
   }
 
-  @media (max-width: 800px) {
-    .execs {
+  .exec__media {
+    display: grid;
+    gap: clamp(10px, 1.2vw, 16px);
+  }
+
+  .exec__media a {
+    display: block;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: var(--line);
+  }
+
+  .exec__media img {
+    display: block;
+    width: 100%;
+    transition: transform 0.8s var(--ease-out);
+  }
+
+  .exec__media a:hover img {
+    transform: scale(1.03);
+  }
+
+  .exec__main img {
+    height: auto;
+    max-height: 82vh;
+    object-fit: contain;
+  }
+
+  .exec__mockups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: inherit;
+  }
+
+  .exec__mockups img {
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+
+  @media (max-width: 860px) {
+    .exec {
       grid-template-columns: 1fr;
     }
 
-    .exec--tall .exec__visual {
-      max-width: none;
+    .exec__info {
+      position: static;
     }
   }
 </style>

@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import PosterArt from '../../components/PosterArt.astro';
+import Frame from '../../components/Frame.astro';
 import CaseSection from '../../components/case/CaseSection.astro';
 import Research from '../../components/case/Research.astro';
 import ComB from '../../components/case/ComB.astro';
@@ -56,7 +56,7 @@ const meta = [
     </div>
 
     <div class="wrap ch__cover" data-cover>
-      <PosterArt variant={c.variant} ratio="16/10" headline={c.idea.line} sub={c.tagline} image={c.cover} />
+      <Frame src={c.cover} alt={`${c.brand}: ${c.title}`} eager />
     </div>
   </header>
 
@@ -89,7 +89,7 @@ const meta = [
   </CaseSection>
 
   <CaseSection id="work" index="07" label="Executions" title="The work.">
-    <Executions items={c.executions} variant={c.variant} />
+    <Executions items={c.executions} />
   </CaseSection>
 
   <CaseSection id="measure" index="08" label="Measurement" title="How we’ll know it worked.">
