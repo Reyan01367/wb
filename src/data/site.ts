@@ -30,9 +30,9 @@ export const site = {
   video: {
     youtubeId: '', // e.g. 'dQw4w9WgXcQ'
     vimeoId: '',
-    file: '', // e.g. '/media/intro.mp4'
-    poster: '', // e.g. '/media/intro-poster.jpg'
-    duration: '1:45',
+    file: '/media/intro.mp4',
+    poster: '/media/intro-poster.jpg',
+    duration: '1:58',
   },
 
   /** Optional portrait under /public/media — falls back to an initials block. */
